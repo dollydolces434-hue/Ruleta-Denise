@@ -49,8 +49,8 @@
     /* Contenedor responsivo de la ruleta */
     .wheel-wrapper {
       position: relative;
-      width: min(88vw, 380px);
-      height: min(88vw, 380px);
+      width: min(88vw, 390px);
+      height: min(88vw, 390px);
       margin: 0 auto;
       filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.65));
     }
@@ -99,8 +99,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 80px;
-      height: 80px;
+      width: 78px;
+      height: 78px;
       border-radius: 9999px;
       z-index: 15;
       background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706 70%, #92400e 100%);
@@ -111,7 +111,7 @@
         inset 0 2px 4px rgba(255, 255, 255, 0.45);
       color: #0f131a;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       letter-spacing: 0.04em;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
@@ -311,8 +311,8 @@
 
   <script>
     /**
-     * Configuración de los 11 gajos de "La Ruleta de Lunes para Denise"
-     * Incluye los 6 premios originales + los 5 premios agregados.
+     * Configuración de los 14 gajos de "La Ruleta de Lunes para Denise"
+     * Incluye los 11 gajos anteriores + los 3 nuevos premios sorpresa.
      */
     const PRIZES = [
       {
@@ -402,6 +402,30 @@
         color: "#0d9488",
         textColor: "#ffffff",
         quip: "Promesa solemne de rancho: si el cielo y el viento ayudan, hoy sale bonito."
+      },
+      {
+        labelLines: ["Garantía", "del claxon"],
+        fullTitle: "Garantía extendida del claxon del Stratus",
+        emoji: "📯",
+        color: "#9333ea",
+        textColor: "#ffffff",
+        quip: "Cobertura total de por vida: solo funciona si le pitas mentalmente o sacas la mano por la ventana."
+      },
+      {
+        labelLines: ["Otra tirada", "a la ruleta"],
+        fullTitle: "¡Ganaste otra tirada a la ruleta!",
+        emoji: "🎰",
+        color: "#e11d48",
+        textColor: "#ffffff",
+        quip: "Premio recursivo: ni ganaste ni perdiste, pero qué emoción volverle a picar al botón."
+      },
+      {
+        labelLines: ["No hay", "de piña"],
+        fullTitle: "Premio sorpresa: No hay de piña",
+        emoji: "🍍",
+        color: "#ea580c",
+        textColor: "#ffffff",
+        quip: "Lo sentimos, se acabó el de piña. Te tocó pura carrilla y conformidad de tiendita."
       }
     ];
 
@@ -523,7 +547,7 @@
         ctx.fill();
 
         // 2. Línea divisoria
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.strokeStyle = "rgba(15, 19, 26, 0.85)";
         ctx.stroke();
 
@@ -533,20 +557,20 @@
         const midAngle = startAngle + arcSize / 2;
         ctx.rotate(midAngle);
 
-        const emojiSize = Math.max(13, Math.round(size * 0.048));
+        const emojiSize = Math.max(12, Math.round(size * 0.042));
         ctx.font = `${emojiSize}px sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(prize.emoji, radius * 0.84, 0);
+        ctx.fillText(prize.emoji, radius * 0.86, 0);
 
-        const fontSize = Math.max(9.5, Math.round(size * 0.0275));
+        const fontSize = Math.max(8.5, Math.round(size * 0.0235));
         ctx.font = `700 ${fontSize}px 'Inter', sans-serif`;
         ctx.fillStyle = prize.textColor;
         ctx.textAlign = "right";
 
-        const lineHeight = fontSize * 1.18;
+        const lineHeight = fontSize * 1.15;
         const totalTextHeight = (prize.labelLines.length - 1) * lineHeight;
-        const textRadius = radius * 0.74;
+        const textRadius = radius * 0.77;
 
         prize.labelLines.forEach((line, idx) => {
           const yOffset = idx * lineHeight - totalTextHeight / 2;
@@ -556,10 +580,10 @@
         ctx.restore();
 
         // 4. Pin metálico
-        const pinX = center + Math.cos(startAngle) * (radius - 7);
-        const pinY = center + Math.sin(startAngle) * (radius - 7);
+        const pinX = center + Math.cos(startAngle) * (radius - 6);
+        const pinY = center + Math.sin(startAngle) * (radius - 6);
         ctx.beginPath();
-        ctx.arc(pinX, pinY, 3, 0, 2 * Math.PI);
+        ctx.arc(pinX, pinY, 2.8, 0, 2 * Math.PI);
         ctx.fillStyle = "#fbbf24";
         ctx.fill();
         ctx.lineWidth = 1;
@@ -569,7 +593,7 @@
 
       // Aro central decorativo
       ctx.beginPath();
-      ctx.arc(center, center, 44, 0, 2 * Math.PI);
+      ctx.arc(center, center, 42, 0, 2 * Math.PI);
       ctx.fillStyle = "#11161f";
       ctx.fill();
     }
